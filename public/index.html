@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>医美 AI 客服上线对齐会 · 会议材料</title>
+<style>
+  :root {
+    --primary: #4f46e5;
+    --primary-light: #eef2ff;
+    --primary-border: rgba(79,70,229,.2);
+    --green: #10b981;
+    --green-light: #ecfdf5;
+    --orange: #f59e0b;
+    --orange-light: #fffbeb;
+    --red: #ef4444;
+    --red-light: #fef2f2;
+    --blue: #0ea5e9;
+    --blue-light: #f0f9ff;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-400: #9ca3af;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(0,0,0,.07), 0 4px 16px rgba(0,0,0,.05);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--gray-800);
+    background: var(--gray-50);
+  }
+
+  .layout { display: flex; min-height: 100vh; }
+
+  /* ── 侧边栏 ── */
+  nav {
+    width: 230px;
+    flex-shrink: 0;
+    background: white;
+    border-right: 1px solid var(--gray-200);
+    padding: 28px 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  nav .logo { padding: 0 20px 22px; border-bottom: 1px solid var(--gray-200); margin-bottom: 16px; }
+  nav .logo h2 { font-size: 13px; font-weight: 800; color: var(--gray-900); line-height: 1.4; }
+  nav .logo p { font-size: 11px; color: var(--gray-400); margin-top: 3px; }
+  nav .nav-section { padding: 14px 20px 5px; font-size: 10px; font-weight: 700; color: var(--gray-400); text-transform: uppercase; letter-spacing: .08em; }
+  nav a {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 20px; font-size: 13px; color: var(--gray-600);
+    text-decoration: none; border-left: 3px solid transparent; transition: all .15s;
+  }
+  nav a:hover { color: var(--primary); background: var(--primary-light); border-left-color: var(--primary); }
+  nav a .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  nav .footer { padding: 20px; border-top: 1px solid var(--gray-200); margin-top: auto; font-size: 11px; color: var(--gray-400); line-height: 1.6; }
+
+  /* ── 主内容 ── */
+  main { flex: 1; padding: 44px 52px; max-width: 980px; }
+
+  /* ── 标题区 ── */
+  .page-header {
+    background: linear-gradient(135deg, #f8faff 0%, #f0f4ff 60%, #f5fdf9 100%);
+    border: 1px solid var(--primary-border);
+    border-radius: 16px;
+    padding: 32px 36px;
+    margin-bottom: 40px;
+  }
+  .page-header .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--primary-light); border: 1px solid var(--primary-border);
+    border-radius: 20px; padding: 4px 12px;
+    font-size: 11px; font-weight: 700; color: var(--primary);
+    letter-spacing: .04em; margin-bottom: 14px;
+  }
+  .page-header .badge-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--primary); animation: blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+  .page-header h1 { font-size: 26px; font-weight: 900; color: var(--gray-900); margin-bottom: 8px; }
+  .page-header .sub { font-size: 14px; color: var(--gray-600); line-height: 1.7; margin-bottom: 20px; }
+  .meta-row { display: flex; gap: 24px; flex-wrap: wrap; }
+  .meta-item { font-size: 13px; color: var(--gray-600); }
+  .meta-item strong { color: var(--gray-900); font-weight: 600; }
+
+  /* ── 章节 ── */
+  .section { margin-bottom: 52px; }
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px; padding-bottom: 12px;
+    border-bottom: 2px solid var(--gray-200);
+  }
+  .section-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .icon-pre { background: #ede9fe; }
+  .icon-meet { background: #dcfce7; }
+  .section-title { font-size: 20px; font-weight: 800; color: var(--gray-900); }
+  .section-desc { font-size: 13px; color: var(--gray-500); margin-top: 1px; }
+
+  /* ── 卡片 ── */
+  .card {
+    background: white; border: 1px solid var(--gray-200);
+    border-radius: var(--radius); padding: 22px 26px;
+    margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 14px; font-weight: 700; color: var(--gray-900);
+    margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+  }
+
+  /* ── 背景卡片 ── */
+  .bg-card {
+    border-radius: var(--radius); padding: 18px 22px; margin-bottom: 12px;
+    border-left: 4px solid;
+  }
+  .bg-card.purple { background: #faf5ff; border-color: #a855f7; }
+  .bg-card.blue   { background: var(--blue-light); border-color: var(--blue); }
+  .bg-card.green  { background: var(--green-light); border-color: var(--green); }
+  .bg-card.orange { background: var(--orange-light); border-color: var(--orange); }
+  .bg-card.red    { background: var(--red-light); border-color: var(--red); }
+  .bg-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .bg-card.purple h4 { color: #7c3aed; }
+  .bg-card.blue h4   { color: #0369a1; }
+  .bg-card.green h4  { color: #065f46; }
+  .bg-card.orange h4 { color: #92400e; }
+  .bg-card.red h4    { color: #991b1b; }
+  .bg-card p, .bg-card li { font-size: 13px; color: var(--gray-700); line-height: 1.7; }
+  .bg-card ul { padding-left: 16px; }
+  .bg-card li { margin-bottom: 3px; }
+
+  /* ── 问题列表 ── */
+  .q-list { display: flex; flex-direction: column; gap: 10px; }
+  .q-item {
+    background: white; border: 1px solid var(--gray-200);
+    border-radius: var(--radius); padding: 16px 20px;
+    box-shadow: var(--shadow);
+  }
+  .q-item-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+  .q-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    font-size: 11px; font-weight: 800; color: white;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+  }
+  .q-num.algo { background: #7c3aed; }
+  .q-num.rd   { background: #0369a1; }
+  .q-num.all  { background: var(--gray-600); }
+  .q-title { font-size: 14px; font-weight: 700; color: var(--gray-900); flex: 1; }
+  .q-body { font-size: 13px; color: var(--gray-600); line-height: 1.7; padding-left: 34px; }
+  .q-body strong { color: var(--gray-800); }
+  .q-tag {
+    display: inline-block; padding: 1px 8px; border-radius: 99px;
+    font-size: 10px; font-weight: 700; margin-left: 8px; vertical-align: middle;
+  }
+  .tag-algo { background: #ede9fe; color: #6d28d9; }
+  .tag-rd   { background: #dbeafe; color: #1e40af; }
+  .tag-pm   { background: #dcfce7; color: #166534; }
+  .tag-all  { background: var(--gray-100); color: var(--gray-600); }
+  .tag-blocker { background: #fee2e2; color: #991b1b; }
+  .tag-risk    { background: #fef3c7; color: #92400e; }
+
+  /* ── 共识表格 ── */
+  .consensus-table { width: 100%; border-collapse: collapse; margin: 0; font-size: 13px; }
+  .consensus-table th {
+    background: var(--gray-100); text-align: left;
+    padding: 10px 14px; font-size: 12px; font-weight: 700;
+    color: var(--gray-600); border-bottom: 2px solid var(--gray-200);
+  }
+  .consensus-table td {
+    padding: 11px 14px; border-bottom: 1px solid var(--gray-100);
+    color: var(--gray-700); vertical-align: top;
+  }
+  .consensus-table tr:last-child td { border-bottom: none; }
+  .consensus-table tr:hover td { background: var(--gray-50); }
+  .owner-tag {
+    display: inline-block; padding: 2px 8px; border-radius: 4px;
+    font-size: 11px; font-weight: 600;
+  }
+  .owner-algo { background: #ede9fe; color: #6d28d9; }
+  .owner-rd   { background: #dbeafe; color: #1e40af; }
+  .owner-pm   { background: #dcfce7; color: #166534; }
+  .owner-all  { background: var(--gray-100); color: var(--gray-600); }
+
+  /* ── 两列布局 ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+
+  /* ── 时间线 ── */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px; background: var(--gray-200); }
+  .tl-item { position: relative; margin-bottom: 20px; }
+  .tl-dot {
+    position: absolute; left: -24px; top: 4px;
+    width: 12px; height: 12px; border-radius: 50%; border: 2px solid white;
+    box-shadow: 0 0 0 2px currentColor;
+  }
+  .tl-dot.gray  { color: var(--gray-400); background: var(--gray-400); }
+  .tl-dot.blue  { color: var(--blue); background: var(--blue); }
+  .tl-dot.green { color: var(--green); background: var(--green); }
+  .tl-dot.purple { color: #7c3aed; background: #7c3aed; }
+  .tl-label { font-size: 12px; font-weight: 700; color: var(--gray-500); margin-bottom: 4px; }
+  .tl-content { font-size: 13px; color: var(--gray-700); line-height: 1.7; }
+  .tl-content strong { color: var(--gray-900); }
+
+  /* ── 分割线 ── */
+  hr { border: none; border-top: 1px solid var(--gray-200); margin: 36px 0; }
+
+  /* ── 代码 ── */
+  code {
+    background: var(--gray-100); color: var(--primary);
+    padding: 1px 6px; border-radius: 4px;
+    font-size: 12px; font-family: "JetBrains Mono", "SF Mono", Menlo, monospace;
+  }
+
+  @media (max-width: 768px) {
+    nav { display: none; }
+    main { padding: 24px 20px; }
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  /* ══════════════════════════════════════════
+     划线评论系统样式
+  ══════════════════════════════════════════ */
+
+  /* 高亮文字 */
+  .annotation-highlight {
+    border-radius: 2px;
+    cursor: pointer;
+    transition: opacity .15s;
+    position: relative;
+  }
+  .annotation-highlight:hover { opacity: .8; }
+
+  /* 每个评论人对应的高亮颜色 */
+  .annotation-highlight[data-author="刘海茹"]    { background: rgba(251,191,36,.35); border-bottom: 2px solid #f59e0b; }
+  .annotation-highlight[data-author="算法同学"]  { background: rgba(167,139,250,.3); border-bottom: 2px solid #7c3aed; }
+  .annotation-highlight[data-author="研发同学"]  { background: rgba(56,189,248,.3);  border-bottom: 2px solid #0ea5e9; }
+  .annotation-highlight[data-author="其他"]      { background: rgba(52,211,153,.3);  border-bottom: 2px solid #10b981; }
+
+  /* 选中文字后弹出的气泡 */
+  #annotation-bubble {
+    position: fixed;
+    display: none;
+    z-index: 9000;
+    background: #1f2937;
+    color: white;
+    border-radius: 8px;
+    padding: 6px 4px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.25);
+    font-size: 13px;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+  #annotation-bubble::after {
+    content: '';
+    position: absolute;
+    top: 100%; left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: #1f2937;
+  }
+  #annotation-bubble button {
+    background: none; border: none; color: white;
+    padding: 5px 12px; cursor: pointer; border-radius: 5px;
+    font-size: 13px; font-family: inherit;
+    display: flex; align-items: center; gap: 6px;
+    transition: background .12s;
+  }
+  #annotation-bubble button:hover { background: rgba(255,255,255,.12); }
+
+  /* 评论输入弹窗 */
+  #annotation-modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.35);
+    z-index: 9100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  #annotation-modal-overlay.open { display: flex; }
+  #annotation-modal {
+    background: white;
+    border-radius: 14px;
+    padding: 24px 28px;
+    width: 400px;
+    max-width: 90vw;
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+    animation: modal-in .18s ease;
+  }
+  @keyframes modal-in { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  #annotation-modal h3 { font-size: 15px; font-weight: 800; color: #111827; margin-bottom: 16px; }
+  #annotation-modal label { font-size: 12px; font-weight: 600; color: #6b7280; display: block; margin-bottom: 6px; }
+
+  /* 评论人选择器 */
+  .author-selector { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .author-btn {
+    padding: 5px 14px; border-radius: 99px; border: 2px solid transparent;
+    font-size: 12px; font-weight: 600; cursor: pointer; transition: all .12s;
+    background: #f3f4f6; color: #374151;
+  }
+  .author-btn:hover { border-color: #d1d5db; }
+  .author-btn.selected[data-author="刘海茹"]   { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+  .author-btn.selected[data-author="算法同学"] { background: #ede9fe; border-color: #7c3aed; color: #5b21b6; }
+  .author-btn.selected[data-author="研发同学"] { background: #e0f2fe; border-color: #0ea5e9; color: #0369a1; }
+  .author-btn.selected[data-author="其他"]     { background: #d1fae5; border-color: #10b981; color: #065f46; }
+
+  /* 评论文本框 */
+  #annotation-text {
+    width: 100%; border: 1.5px solid #e5e7eb; border-radius: 8px;
+    padding: 10px 12px; font-size: 13px; font-family: inherit;
+    resize: vertical; min-height: 80px; outline: none;
+    transition: border-color .15s; color: #1f2937;
+  }
+  #annotation-text:focus { border-color: #4f46e5; }
+
+  /* 引用预览 */
+  #annotation-quote-preview {
+    background: #f9fafb; border-left: 3px solid #d1d5db;
+    border-radius: 0 6px 6px 0; padding: 8px 12px;
+    font-size: 12px; color: #6b7280; margin-bottom: 14px;
+    max-height: 60px; overflow: hidden;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
+
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+  .btn-cancel {
+    padding: 8px 18px; border-radius: 7px; border: 1.5px solid #e5e7eb;
+    background: white; color: #374151; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all .12s;
+  }
+  .btn-cancel:hover { background: #f9fafb; }
+  .btn-submit {
+    padding: 8px 18px; border-radius: 7px; border: none;
+    background: #4f46e5; color: white; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all .12s;
+  }
+  .btn-submit:hover { background: #4338ca; }
+  .btn-submit:disabled { background: #a5b4fc; cursor: not-allowed; }
+
+  /* 评论侧边面板 */
+  #annotation-panel {
+    position: fixed;
+    right: 0; top: 0; bottom: 0;
+    width: 320px;
+    background: white;
+    border-left: 1px solid #e5e7eb;
+    box-shadow: -4px 0 24px rgba(0,0,0,.08);
+    z-index: 8000;
+    display: flex; flex-direction: column;
+    transform: translateX(100%);
+    transition: transform .25s cubic-bezier(.4,0,.2,1);
+  }
+  #annotation-panel.open { transform: translateX(0); }
+  .panel-header {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .panel-header h3 { font-size: 14px; font-weight: 800; color: #111827; }
+  .panel-header .panel-count { font-size: 12px; color: #9ca3af; margin-left: 6px; }
+  .panel-close {
+    width: 28px; height: 28px; border-radius: 6px; border: none;
+    background: #f3f4f6; color: #6b7280; cursor: pointer; font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .12s;
+  }
+  .panel-close:hover { background: #e5e7eb; }
+  .panel-body { flex: 1; overflow-y: auto; padding: 12px 16px; }
+  .panel-empty { text-align: center; padding: 40px 20px; color: #9ca3af; font-size: 13px; }
+  .panel-empty .empty-icon { font-size: 32px; margin-bottom: 10px; }
+
+  /* 单条评论卡片 */
+  .comment-card {
+    border: 1px solid #e5e7eb; border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 10px;
+    cursor: pointer; transition: all .15s;
+    position: relative;
+  }
+  .comment-card:hover { border-color: #c7d2fe; box-shadow: 0 2px 8px rgba(79,70,229,.08); }
+  .comment-card.active { border-color: #4f46e5; box-shadow: 0 0 0 2px rgba(79,70,229,.15); }
+  .comment-card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .comment-avatar {
+    width: 24px; height: 24px; border-radius: 50%;
+    font-size: 11px; font-weight: 800; color: white;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .avatar-刘海茹   { background: #f59e0b; }
+  .avatar-算法同学 { background: #7c3aed; }
+  .avatar-研发同学 { background: #0ea5e9; }
+  .avatar-其他     { background: #10b981; }
+  .comment-author { font-size: 12px; font-weight: 700; color: #374151; }
+  .comment-time   { font-size: 11px; color: #9ca3af; margin-left: auto; }
+  .comment-quote {
+    font-size: 11px; color: #9ca3af; background: #f9fafb;
+    border-left: 2px solid #e5e7eb; padding: 4px 8px;
+    border-radius: 0 4px 4px 0; margin-bottom: 7px;
+    overflow: hidden; display: -webkit-box;
+    -webkit-line-clamp: 1; -webkit-box-orient: vertical;
+  }
+  .comment-body { font-size: 13px; color: #374151; line-height: 1.6; }
+  .comment-delete {
+    position: absolute; top: 8px; right: 8px;
+    width: 20px; height: 20px; border-radius: 4px; border: none;
+    background: none; color: #d1d5db; cursor: pointer; font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: all .12s;
+  }
+  .comment-card:hover .comment-delete { opacity: 1; }
+  .comment-delete:hover { background: #fee2e2; color: #ef4444; }
+
+  /* 评论面板触发按钮（悬浮） */
+  #annotation-toggle {
+    position: fixed;
+    right: 20px; bottom: 28px;
+    width: 48px; height: 48px;
+    border-radius: 50%; border: none;
+    background: #4f46e5; color: white;
+    font-size: 20px; cursor: pointer;
+    box-shadow: 0 4px 16px rgba(79,70,229,.4);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 7999; transition: all .15s;
+  }
+  #annotation-toggle:hover { background: #4338ca; transform: scale(1.06); }
+  #annotation-toggle .badge-count {
+    position: absolute; top: -4px; right: -4px;
+    background: #ef4444; color: white;
+    width: 18px; height: 18px; border-radius: 50%;
+    font-size: 10px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid white;
+  }
+  #annotation-toggle .badge-count.hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- 侧边栏 -->
+<nav>
+  <div class="logo">
+    <h2>医美 AI 客服<br>上线对齐会</h2>
+    <p>会议材料 · 2026.05.25</p>
+  </div>
+
+  <div class="nav-section">会前必读</div>
+  <a href="#context"><span class="dot" style="background:#7c3aed"></span>项目背景</a>
+  <a href="#current"><span class="dot" style="background:#0ea5e9"></span>当前代码状态</a>
+  <a href="#gap"><span class="dot" style="background:#f59e0b"></span>核心缺口速览</a>
+
+  <div class="nav-section">会上讨论</div>
+  <a href="#q-algo"><span class="dot" style="background:#7c3aed"></span>算法侧问题</a>
+  <a href="#q-rd"><span class="dot" style="background:#0369a1"></span>研发侧问题</a>
+  <a href="#q-all"><span class="dot" style="background:#6b7280"></span>三方共识</a>
+  <a href="#output"><span class="dot" style="background:#10b981"></span>会议产出物</a>
+</nav>
+
+<!-- 主内容 -->
+<main id="annotatable-content">
+
+  <!-- 页头 -->
+  <div class="page-header">
+    <div class="badge"><span class="badge-dot"></span>MEETING BRIEF</div>
+    <h1>医美 AI 客服 · 上线对齐会</h1>
+    <p class="sub">
+      当前 AI 客服系统已完成核心逻辑开发（A型四层路由 + AIDA知识库联调 + MCP工具调用），<br>
+      本次会议目标：对齐灰度试用方案，并明确正式商业化上线的前置条件与排期。
+    </p>
+    <div class="meta-row">
+      <div class="meta-item">日期 <strong>待定</strong></div>
+      <div class="meta-item">参会方 <strong>产品 · 算法 · 研发</strong></div>
+      <div class="meta-item">预计时长 <strong>60–90 分钟</strong></div>
+      <div class="meta-item">材料准备 <strong>刘海茹</strong></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       第一部分：会前必读
+  ══════════════════════════════════════════ -->
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-pre">📋</div>
+      <div>
+        <div class="section-title">会前必读</div>
+        <div class="section-desc">请参会人员提前 30 分钟阅读，带着自己负责域的判断来开会</div>
+      </div>
+    </div>
+
+    <!-- 项目背景 -->
+    <div id="context" style="margin-bottom:28px">
+      <div class="card-title" style="font-size:16px;margin-bottom:14px">📌 项目背景</div>
+
+      <div class="bg-card purple">
+        <h4>商业目标</h4>
+        <p>全年目标 MEM + 流量包合计 <strong>2,440 万</strong>（MEM 1,162 万 + 流量包 1,278 万），5/25 正式开售。AI 客服是核心商业化产品，需要尽快跑通商家真实试用，验证转化效果。</p>
+      </div>
+
+      <div class="bg-card blue">
+        <h4>技术现状</h4>
+        <p>已完成 <code>merchant-ai-cs</code> 服务端开发，核心能力：</p>
+        <ul>
+          <li><strong>A型四层路由</strong>：S1 FAQ（&lt;200ms）→ S2 AIDA知识库+LLM（~2s）→ S3 MCP工具调用（3-5s）→ S4 转人工</li>
+          <li><strong>上下文感知改写</strong>：query ≤20字时自动拼入最近3轮历史，解决省略主语问题</li>
+          <li><strong>AIDA知识库联调</strong>：app_id <code>24125781-6be5-4519-a6be-7364a32b1456</code>，双字段检索（origin + rewrite）</li>
+          <li><strong>MCP工具调用</strong>：并行调用门店信息、商品列表，连接池复用（max 5）</li>
+        </ul>
+      </div>
+
+      <div class="bg-card green">
+        <h4>本次会议要解决的核心问题</h4>
+        <p>代码逻辑已通，但从 demo 到商家真实试用，还有若干前置条件未对齐。本次会议需要算法、研发、产品三方共同确认这些条件，并给出灰度方案和正式上线排期。</p>
+      </div>
+    </div>
+
+    <!-- 当前代码状态 -->
+    <div id="current" style="margin-bottom:28px">
+      <div class="card-title" style="font-size:16px;margin-bottom:14px">🔍 当前代码状态（研发侧请重点看）</div>
+
+      <div class="two-col">
+        <div class="bg-card green">
+          <h4>✅ 已完成</h4>
+          <ul>
+            <li>A型四层路由主流程</li>
+            <li>AIDA 知识库接口联调</li>
+            <li>MCP 工具并行调用 + 连接池</li>
+            <li>上下文感知 Query 改写</li>
+            <li>对话历史持久化（本地文件）</li>
+            <li>per-IP 限流（60 req/min）</li>
+            <li>S1 FAQ 12类问题覆盖</li>
+            <li>LLM 失败降级兜底</li>
+          </ul>
+        </div>
+        <div class="bg-card orange">
+          <h4>⚠️ 未完成 / 待确认</h4>
+          <ul>
+            <li>商家消息通道接入（最大缺口）</li>
+            <li>多商家配置隔离</li>
+            <li><code>business: 5</code> 参数待确认（当前为口腔ID）</li>
+            <li>对话历史未接 Redis（单机可用）</li>
+            <li>内容安全过滤未接入</li>
+            <li>监控告警未接入</li>
+            <li>AIDA Token 多商家鉴权方案</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 核心缺口速览 -->
+    <div id="gap">
+      <div class="card-title" style="font-size:16px;margin-bottom:14px">🚧 核心缺口速览（按优先级）</div>
+
+      <div class="bg-card red">
+        <h4>P0 · 上线 Blocker（不解决无法上线）</h4>
+        <ul>
+          <li><strong>商家消息通道接入</strong>：用户在美团 App 给商家发消息走的是美团 IM 系统，当前代码是独立 HTTP Server，两者未打通</li>
+          <li><strong>business 参数确认</strong>：当前 <code>business: 5</code> 是口腔业务线 ID，医美对应的正确值未确认，影响 AIDA 知识库分区检索</li>
+          <li><strong>多商家配置隔离</strong>：当前单例配置只支持一家门店，真实上线需要每个商家独立配置</li>
+        </ul>
+      </div>
+
+      <div class="bg-card orange">
+        <h4>P1 · 灰度前需解决（影响效果和稳定性）</h4>
+        <ul>
+          <li><strong>知识库内容质量</strong>：AIDA 知识库里医美内容的覆盖率和准确率未知，直接决定 S2 层的回答质量</li>
+          <li><strong>意图分类准确率</strong>：S3 触发准确率未经过系统评测，误触发会导致不必要的 MCP 调用</li>
+          <li><strong>内容安全</strong>：LLM 输出未经过安全过滤，医疗建议类内容有合规风险</li>
+        </ul>
+      </div>
+
+      <div class="bg-card blue">
+        <h4>P2 · 正式上线前需解决（稳定性和可观测性）</h4>
+        <ul>
+          <li>对话历史持久化改 Redis（支持多实例部署）</li>
+          <li>监控告警接入（当前只有内存 metrics，出问题无感知）</li>
+          <li>AIDA Token 多商家鉴权方案</li>
+          <li>外部服务熔断器（当前只有超时保护）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- ══════════════════════════════════════════
+       第二部分：会上待讨论共识
+  ══════════════════════════════════════════ -->
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-meet">💬</div>
+      <div>
+        <div class="section-title">会上待讨论共识</div>
+        <div class="section-desc">以下问题需要在会上逐一过，每个问题需要明确结论和 Owner</div>
+      </div>
+    </div>
+
+    <!-- 算法侧问题 -->
+    <div id="q-algo" style="margin-bottom:32px">
+      <div class="card-title" style="font-size:15px;color:#6d28d9;margin-bottom:12px">
+        🧠 算法侧问题
+        <span class="q-tag tag-algo">算法 Owner</span>
+      </div>
+      <div class="q-list">
+
+        <div class="q-item">
+          <div class="q-item-header">
+            <div class="q-num algo">1</div>
+            <div class="q-title">
+              AIDA 知识库里医美内容现状如何？
+              <span class="q-tag tag-blocker">影响上线</span>
+            </div>
+          </div>
+          <div class="q-body">
+            当前代码 S2 层会调用 AIDA 知识库做向量检索，检索结果直接影响 LLM 的回答质量。需要确认：<br>
+            <strong>① 知识库里现在有多少条医美内容？覆盖哪些品类（玻尿酸/热玛吉/双眼皮等）？</strong><br>
+            <strong>② 内容质量如何？有没有经过人工审核？</strong><br>
+            <strong>③ 如果知识库内容不足，灰度前需要补充到什么程度？谁来补充？</strong>
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-item-header">
+            <div class="q-num algo">2</div>
+            <div class="q-title">
+              医美对应的 <code>business</code> 参数值是多少？
+              <span class="q-tag tag-blocker">影响上线</span>
+            </div>
+          </div>
+          <div class="q-body">
+            当前代码 <code>config-store.ts</code> 中 <code>business: 5</code>，这是口腔业务线 ID，但当前跑的是医美场景。<br>
+            <strong>这个参数直接影响 AIDA 知识库的分区检索，传错了会导致召回内容错误。</strong><br>
+            需要算法侧给出医美对应的正确 business ID，并确认 AIDA 工作流是否需要其他参数调整。
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-item-header">
+            <div class="q-num algo">3</div>
+            <div class="q-title">
+              意图分类的准确率评测结果？
+              <span class="q-tag tag-risk">影响效果</span>
+            </div>
+          </div>
+          <div class="q-body">
+            当前意图分类器（<code>intent-classifier.ts</code>）采用规则层 + LLM 层两级，规则层基于关键词匹配。<br>
+            S3 的触发准确率直接决定 MCP 工具调用的命中率，误触发会增加延迟和成本。<br>
+            <strong>① 有没有在医美真实对话数据上跑过评测？准确率大概是多少？</strong><br>
+            <strong>② 哪类意图最容易误判？有没有优化计划？</strong>
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-item-header">
+            <div class="q-num algo">4</div>
+            <div class="q-title">
+              AIDA directHit 阈值是否经过调优？
+              <span class="q-tag tag-risk">影响效果</span>
+            </div>
+          </div>
+          <div class="q-body">
+            S2 层有一个直接命中路径：当 AIDA 返回 <code>most_similar_answer</code> 非空时，直接使用该答案跳过 LLM。<br>
+            <strong>这个阈值如果太低，会直接返回不准确的答案；太高则命中率低，失去优化意义。</strong><br>
+            需要确认：当前阈值设置是否合理？有没有在医美数据上验证过？
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 研发侧问题 -->
+    <div id="q-rd" style="margin-bottom:32px">
+      <div class="card-title" style="font-size:15px;color:#0369a1;margin-bottom:12px">
+        🔧 研发侧问题
+        <span class="q-tag tag-rd">研发 Owner</span>
+      </div>
+      <div class="q-list">
+
+        <div class="q-item">
+          <div class="q-item-header">
+            <div class="q-num rd">1</div>
+            <div class="q-title">
+              商家消息通道走哪个接入方式？
+              <span class="q-tag tag-blocker">最大缺口</span>
+            </div>
+          </div>
+          <div class="q-body">
+            这是当前最大的工程缺口。用户在美团 App 给商家发消息，走的是美团 IM 系统，当前代码是独立 HTTP Server，两者未打通。<br>
+            <strong>需要研发侧确认：</strong><br>
+            <strong>① 接入方式是 IM Agent 接入、商家工作台 Webhook、还是其他方式？</strong><br>
+            <strong>② 接入改造的工作量大概是多少？谁来做？</strong><br>
+            <strong>③ 灰度阶段是否可以用简化方案（如手动触发 / 测试账号）先跑通流程？</strong>
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-item-header">
+            <div class="q-num rd">2</div>
+            <div class="q-title">
+              多商家配置隔离方案？
+              <span class="q-tag tag-blocker">影响上线</span>
+            </div>
+          </div>
+          <div class="q-body">
+            当前 <code>config-store.ts</code> 是单例配置，只支持一家门店（<code>poiId: '107383691'</code>）。<br>
+            真实上线需要每个商家有独立的配置（poiId、shopName、知识库分组等）、独立的对话历史。<br>
+            <strong>① 多商家配置的存储方案是什么？（数据库 / 配置中心 / 其他）</strong><br>
+            <strong>② 灰度阶段如果只有 3-5 家商家，是否可以用简化方案（多实例 / 环境变量）先跑？</strong>
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-item-header">
+            <div class="q-num rd">3</div>
+            <div class="q-title">
+              部署方案和高可用设计？
+              <span class="q-tag tag-risk">影响稳定性</span>
+            </div>
+          </div>
+          <div class="q-body">
+            当前是 Node.js 单进程，没有接入任何监控系统，出问题无感知。<br>
+            <strong>① 部署在哪里？怎么做高可用？</strong><br>
+            <strong>② 日志怎么收集？有没有告警机制？</strong><br>
+            <strong>③ 对话历史当前存本地文件，多实例部署时会丢失，是否需要在灰度前改 Redis？</strong>
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-item-header">
+            <div class="q-num rd">4</div>
+            <div class="q-title">
+              MCP 工具数据覆盖率？
+              <span class="q-tag tag-risk">影响效果</span>
+            </div>
+          </div>
+          <div class="q-body">
+            S3 层调用 <code>query_poi_base_info</code> 和 <code>query_business_info_service</code> 获取门店和商品数据。<br>
+            <strong>① 医美门店在这两个接口上的数据覆盖率如何？有没有门店数据缺失的情况？</strong><br>
+            <strong>② 数据缺失时当前代码会走规则兜底，兜底回复质量是否可接受？</strong>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 三方共识 -->
+    <div id="q-all" style="margin-bottom:32px">
+      <div class="card-title" style="font-size:15px;color:var(--gray-700);margin-bottom:12px">
+        🤝 三方需要共同确认的事项
+        <span class="q-tag tag-all">全员</span>
+      </div>
+      <div class="q-list">
+
+        <div class="q-item">
+          <div class="q-item-header">
+            <div class="q-num all">1</div>
+            <div class="q-title">灰度试用的边界定义</div>
+          </div>
+          <div class="q-body">
+            在讨论具体工程问题之前，需要先对齐灰度方案的边界，否则讨论容易发散。<br>
+            <strong>① 灰度选几家商家？选什么类型的商家（配合度高的 / 头部门店 / 其他）？</strong><br>
+            <strong>② AI 客服作为辅助通道还是主通道？商家能否随时切回人工？</strong><br>
+            <strong>③ 灰度期间的效果评估指标是什么？（回复准确率 / 用户满意度 / 转化率）</strong>
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-item-header">
+            <div class="q-num all">2</div>
+            <div class="q-title">内容安全和合规边界</div>
+          </div>
+          <div class="q-body">
+            医美场景涉及医疗建议，LLM 可能输出不当内容（夸大疗效、不当医疗建议），有合规风险。<br>
+            <strong>① 内容安全过滤是灰度前的硬要求还是正式上线前的要求？</strong><br>
+            <strong>② 有没有现成的内容安全服务可以接入？接入成本多大？</strong><br>
+            <strong>③ 灰度期间如果出现不当回复，应急处理流程是什么？</strong>
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-item-header">
+            <div class="q-num all">3</div>
+            <div class="q-title">灰度 → 正式上线的里程碑</div>
+          </div>
+          <div class="q-body">
+            需要三方对齐两个时间节点：<br>
+            <strong>① 灰度试用启动时间</strong>：P0 问题解决后即可启动，预计需要多久？<br>
+            <strong>② 正式商业化上线时间</strong>：结合全年目标（5/25 开售），正式上线的 deadline 是什么？<br>
+            <strong>③ 灰度期间需要达到什么效果指标，才能判断可以推正式上线？</strong>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 会议产出物 -->
+    <div id="output">
+      <div class="card-title" style="font-size:15px;margin-bottom:14px">📝 会议产出物（会后 24h 内输出）</div>
+      <div class="card">
+        <table class="consensus-table">
+          <thead>
+            <tr>
+              <th style="width:36%">产出物</th>
+              <th style="width:20%">Owner</th>
+              <th style="width:22%">截止时间</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>灰度方案文档（商家数量、接入方式、评估指标）</td>
+              <td><span class="owner-tag owner-pm">产品</span></td>
+              <td>会后 2 个工作日</td>
+              <td>基于会上共识整理</td>
+            </tr>
+            <tr>
+              <td>医美 business 参数确认 + AIDA 知识库现状说明</td>
+              <td><span class="owner-tag owner-algo">算法</span></td>
+              <td>会后 1 个工作日</td>
+              <td>P0 Blocker，优先级最高</td>
+            </tr>
+            <tr>
+              <td>商家消息通道接入方案 + 工作量评估</td>
+              <td><span class="owner-tag owner-rd">研发</span></td>
+              <td>会后 2 个工作日</td>
+              <td>P0 Blocker，决定灰度排期</td>
+            </tr>
+            <tr>
+              <td>多商家配置隔离方案（灰度简化版）</td>
+              <td><span class="owner-tag owner-rd">研发</span></td>
+              <td>会后 2 个工作日</td>
+              <td>可先出简化方案</td>
+            </tr>
+            <tr>
+              <td>灰度 → 正式上线里程碑排期</td>
+              <td><span class="owner-tag owner-all">三方</span></td>
+              <td>会后 3 个工作日</td>
+              <td>基于以上输出汇总</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <hr>
+
+  <!-- 附：推进节奏建议 -->
+  <div class="section">
+    <div class="card-title" style="font-size:16px;margin-bottom:16px">🗓 附：推进节奏建议</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot purple"></div>
+        <div class="tl-label">会前（本次会议前）</div>
+        <div class="tl-content">算法侧提前确认 <strong>business 参数</strong>和<strong>知识库现状</strong>，研发侧提前评估<strong>消息通道接入方式</strong>，带着初步判断来开会，避免会上现场调研</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot blue"></div>
+        <div class="tl-label">第一阶段：P0 解决（目标 2 周内）</div>
+        <div class="tl-content">确认 business 参数 → 打通商家消息通道 → 实现多商家配置隔离（简化版）→ <strong>灰度试用启动</strong></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot green"></div>
+        <div class="tl-label">第二阶段：灰度验证（3-5 家商家，2-4 周）</div>
+        <div class="tl-content">收集真实对话数据 → 评估回复质量和转化效果 → 优化意图分类和知识库内容 → 解决 P1 问题（内容安全、监控告警）</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot gray"></div>
+        <div class="tl-label">第三阶段：正式商业化上线</div>
+        <div class="tl-content">灰度效果达标 → 解决 P2 问题（Redis、熔断器、可观测性）→ <strong>正式上线，接入商业化计费</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+  <p style="font-size:12px;color:var(--gray-400);text-align:center;">医美 AI 客服上线对齐会 · 会议材料 · 2026.05.25 · 刘海茹</p>
+
+</main>
+</div>
+
+<!-- ══════════════════════════════════════════
+     划线评论系统
+══════════════════════════════════════════ -->
+<div id="annotation-bubble" style="display:none;position:fixed;z-index:9999;">
+  <button id="annotation-btn" style="
+    background: #4f46e5; color: white; border: none; border-radius: 20px;
+    padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(79,70,229,.4); white-space: nowrap;
+    display: flex; align-items: center; gap: 6px;
+  ">✏️ 添加评论</button>
+</div>
+
+<div id="annotation-modal" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.35);backdrop-filter:blur(2px);align-items:center;justify-content:center;">
+  <div style="background:white;border-radius:16px;padding:28px 32px;width:420px;max-width:90vw;box-shadow:0 20px 60px rgba(0,0,0,.2);">
+    <div style="font-size:16px;font-weight:800;color:#111827;margin-bottom:6px;">添加评论</div>
+    <div id="modal-quote" style="font-size:12px;color:#6b7280;background:#f3f4f6;border-radius:8px;padding:8px 12px;margin-bottom:16px;line-height:1.6;max-height:60px;overflow:hidden;border-left:3px solid #4f46e5;"></div>
+    <div style="margin-bottom:14px;">
+      <div style="font-size:12px;font-weight:700;color:#374151;margin-bottom:8px;">评论人</div>
+      <input id="reviewer-name-input" type="text" placeholder="输入你的名字…" autocomplete="off" style="
+        width:100%;border:1.5px solid #e5e7eb;border-radius:8px;
+        padding:8px 12px;font-size:13px;font-family:inherit;color:#1f2937;
+        outline:none;transition:border-color .15s;margin-bottom:10px;
+      ">
+      <div style="font-size:11px;color:#9ca3af;margin-bottom:8px;">或快速选择</div>
+      <div id="reviewer-options" style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="reviewer-quick-btn" data-name="刘海茹">👩‍💼 刘海茹</button>
+        <button type="button" class="reviewer-quick-btn" data-name="算法同学">🧠 算法同学</button>
+        <button type="button" class="reviewer-quick-btn" data-name="研发同学">🔧 研发同学</button>
+      </div>
+    </div>
+    <div style="margin-bottom:18px;">
+      <div style="font-size:12px;font-weight:700;color:#374151;margin-bottom:8px;">评论内容</div>
+      <textarea id="annotation-text" placeholder="写下你的想法、问题或建议…" style="
+        width:100%;height:90px;border:1.5px solid #e5e7eb;border-radius:8px;
+        padding:10px 12px;font-size:13px;line-height:1.6;resize:none;
+        font-family:inherit;color:#1f2937;outline:none;
+        transition:border-color .15s;
+      "></textarea>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button id="modal-cancel" style="padding:8px 18px;border:1.5px solid #e5e7eb;border-radius:8px;background:white;font-size:13px;font-weight:600;color:#6b7280;cursor:pointer;">取消</button>
+      <button id="modal-submit" style="padding:8px 18px;border:none;border-radius:8px;background:#4f46e5;font-size:13px;font-weight:600;color:white;cursor:pointer;">提交评论</button>
+    </div>
+  </div>
+</div>
+
+<div id="annotation-panel" style="
+  position:fixed;right:0;top:0;bottom:0;width:320px;z-index:9998;
+  background:white;border-left:1px solid #e5e7eb;
+  box-shadow:-4px 0 20px rgba(0,0,0,.08);
+  transform:translateX(100%);transition:transform .25s ease;
+  display:flex;flex-direction:column;
+">
+  <div style="padding:18px 20px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+    <div>
+      <div style="font-size:15px;font-weight:800;color:#111827;">评论</div>
+      <div id="panel-count" style="font-size:12px;color:#9ca3af;margin-top:2px;">0 条评论</div>
+    </div>
+    <button id="panel-close" style="width:28px;height:28px;border:none;background:#f3f4f6;border-radius:50%;cursor:pointer;font-size:14px;color:#6b7280;display:flex;align-items:center;justify-content:center;">✕</button>
+  </div>
+  <div id="panel-list" style="flex:1;overflow-y:auto;padding:12px 16px;"></div>
+</div>
+
+<button id="toggle-panel-btn" style="
+  position:fixed;right:20px;bottom:24px;z-index:9997;
+  background:#4f46e5;color:white;border:none;border-radius:24px;
+  padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer;
+  box-shadow:0 4px 16px rgba(79,70,229,.4);
+  display:flex;align-items:center;gap:8px;
+  transition:all .2s;
+">💬 <span id="toggle-btn-label">查看评论</span> <span id="toggle-btn-count" style="background:rgba(255,255,255,.25);border-radius:12px;padding:1px 7px;font-size:11px;">0</span></button>
+
+<style>
+  .reviewer-quick-btn {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid #e5e7eb;
+    color: #374151;
+    background: white;
+    transition: all .15s;
+    user-select: none;
+    font-family: inherit;
+  }
+  .reviewer-quick-btn:hover { border-color: #a5b4fc; background: #f5f3ff; }
+  .reviewer-quick-btn.selected { border-color: #4f46e5; background: #eef2ff; color: #4f46e5; }
+  #reviewer-name-input:focus { border-color: #4f46e5; }
+
+  .annotation-highlight {
+    border-radius: 2px;
+    cursor: pointer;
+    transition: opacity .15s;
+    padding: 1px 0;
+  }
+  .annotation-highlight:hover { opacity: .75; }
+
+  .panel-comment-card {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: box-shadow .15s;
+  }
+  .panel-comment-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .panel-comment-card.active { border-color: #4f46e5; box-shadow: 0 0 0 2px rgba(79,70,229,.15); }
+
+  /* 回复列表 */
+  .reply-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .reply-item {
+    display: flex; gap: 8px; align-items: flex-start;
+    padding: 7px 10px; background: white;
+    border-radius: 7px; border: 1px solid #f3f4f6;
+  }
+  .reply-avatar {
+    width: 20px; height: 20px; border-radius: 50%;
+    font-size: 10px; font-weight: 800; color: white;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+  }
+  .reply-body { flex: 1; min-width: 0; }
+  .reply-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+  .reply-author { font-size: 11px; font-weight: 700; }
+  .reply-time   { font-size: 10px; color: #9ca3af; }
+  .reply-text   { font-size: 12px; color: #374151; line-height: 1.55; word-break: break-all; }
+  .reply-del {
+    border: none; background: none; cursor: pointer;
+    color: #d1d5db; font-size: 12px; padding: 0; line-height: 1;
+    opacity: 0; transition: opacity .12s; flex-shrink: 0; margin-top: 2px;
+  }
+  .reply-item:hover .reply-del { opacity: 1; }
+  .reply-del:hover { color: #ef4444; }
+
+  /* 回复输入框区域 */
+  .reply-input-area {
+    margin-top: 10px; display: none;
+    background: #f9fafb; border-radius: 8px;
+    padding: 10px 12px; border: 1px solid #e5e7eb;
+  }
+  .reply-input-area.open { display: block; }
+  .reply-name-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
+  .reply-name-input {
+    flex: 1; border: 1.5px solid #e5e7eb; border-radius: 6px;
+    padding: 5px 10px; font-size: 12px; font-family: inherit;
+    color: #1f2937; outline: none; transition: border-color .15s;
+  }
+  .reply-name-input:focus { border-color: #4f46e5; }
+  .reply-name-label { font-size: 11px; color: #9ca3af; white-space: nowrap; }
+  .reply-textarea {
+    width: 100%; border: 1.5px solid #e5e7eb; border-radius: 6px;
+    padding: 7px 10px; font-size: 12px; font-family: inherit;
+    color: #1f2937; resize: none; outline: none;
+    transition: border-color .15s; min-height: 60px; line-height: 1.5;
+  }
+  .reply-textarea:focus { border-color: #4f46e5; }
+  .reply-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+  .reply-cancel-btn {
+    padding: 4px 12px; border: 1.5px solid #e5e7eb; border-radius: 6px;
+    background: white; font-size: 12px; font-weight: 600; color: #6b7280;
+    cursor: pointer; font-family: inherit;
+  }
+  .reply-cancel-btn:hover { background: #f3f4f6; }
+  .reply-submit-btn {
+    padding: 4px 12px; border: none; border-radius: 6px;
+    background: #4f46e5; font-size: 12px; font-weight: 600; color: white;
+    cursor: pointer; font-family: inherit;
+  }
+  .reply-submit-btn:hover { background: #4338ca; }
+
+  /* 回复按钮 */
+  .reply-toggle-btn {
+    border: none; background: none; cursor: pointer;
+    font-size: 11px; color: #9ca3af; padding: 0;
+    display: flex; align-items: center; gap: 4px;
+    transition: color .12s; font-family: inherit;
+  }
+  .reply-toggle-btn:hover { color: #4f46e5; }
+
+  #annotation-text:focus { border-color: #4f46e5; }
+  #modal-submit:hover { background: #4338ca; }
+  #modal-cancel:hover { background: #f9fafb; }
+  #toggle-panel-btn:hover { background: #4338ca; transform: translateY(-1px); }
+  #panel-close:hover { background: #e5e7eb; }
+</style>
+
+<script>
+(function() {
+  // ── 状态 ──
+  let annotations  = [];
+  let pendingRange = null;
+  let pendingText  = '';
+  let activeId     = null;
+
+  // ── API 地址（相对路径，Vercel 部署后自动匹配） ──
+  const API = '/api/comments';
+
+  // ── 当前用户名（首次弹窗设置） ──
+  let currentUser = localStorage.getItem('meeting_username') || '';
+
+  // ── DOM refs ──
+  const bubble      = document.getElementById('annotation-bubble');
+  const bubbleBtn   = document.getElementById('annotation-btn');
+  const modal       = document.getElementById('annotation-modal');
+  const modalQuote  = document.getElementById('modal-quote');
+  const modalCancel = document.getElementById('modal-cancel');
+  const modalSubmit = document.getElementById('modal-submit');
+  const textarea    = document.getElementById('annotation-text');
+  const panel       = document.getElementById('annotation-panel');
+  const panelList   = document.getElementById('panel-list');
+  const panelCount  = document.getElementById('panel-count');
+  const panelClose  = document.getElementById('panel-close');
+  const toggleBtn   = document.getElementById('toggle-panel-btn');
+  const toggleLabel = document.getElementById('toggle-btn-label');
+  const toggleCount = document.getElementById('toggle-btn-count');
+
+  // ── 首次身份弹窗 ──
+  function ensureUsername(callback) {
+    if (currentUser) { callback(currentUser); return; }
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99999;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(3px);';
+    overlay.innerHTML = `
+      <div style="background:white;border-radius:16px;padding:32px 36px;width:360px;max-width:90vw;box-shadow:0 20px 60px rgba(0,0,0,.25);text-align:center;">
+        <div style="font-size:28px;margin-bottom:12px;">👋</div>
+        <div style="font-size:17px;font-weight:800;color:#111827;margin-bottom:6px;">欢迎参与评论</div>
+        <div style="font-size:13px;color:#6b7280;margin-bottom:20px;line-height:1.6;">请输入你的名字，方便大家知道是谁留下的评论</div>
+        <input id="username-input" type="text" placeholder="输入你的名字…" autocomplete="off" style="
+          width:100%;border:1.5px solid #e5e7eb;border-radius:8px;
+          padding:10px 14px;font-size:14px;font-family:inherit;color:#1f2937;
+          outline:none;transition:border-color .15s;margin-bottom:16px;text-align:center;
+        ">
+        <button id="username-confirm" style="
+          width:100%;padding:10px;border:none;border-radius:8px;
+          background:#4f46e5;color:white;font-size:14px;font-weight:700;
+          cursor:pointer;font-family:inherit;
+        ">确认</button>
+      </div>`;
+    document.body.appendChild(overlay);
+    const inp = overlay.querySelector('#username-input');
+    const btn = overlay.querySelector('#username-confirm');
+    setTimeout(() => inp.focus(), 50);
+    const confirm = () => {
+      const name = inp.value.trim();
+      if (!name) { inp.style.borderColor = '#ef4444'; return; }
+      currentUser = name;
+      localStorage.setItem('meeting_username', name);
+      document.body.removeChild(overlay);
+      callback(name);
+    };
+    btn.addEventListener('click', confirm);
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') confirm(); });
+  }
+
+  // ── API 工具函数 ──
+  async function apiLoad() {
+    try {
+      const res = await fetch(API);
+      const json = await res.json();
+      return json.annotations || [];
+    } catch(e) { return []; }
+  }
+
+  async function apiAdd(annotation) {
+    try {
+      await fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ annotation }),
+      });
+    } catch(e) {}
+  }
+
+  async function apiUpdateReplies(id, replies) {
+    try {
+      await fetch(API, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, replies }),
+      });
+    } catch(e) {}
+  }
+
+  async function apiDelete(id) {
+    try {
+      await fetch(API + '?id=' + encodeURIComponent(id), { method: 'DELETE' });
+    } catch(e) {}
+  }
+
+  // ── 轮询刷新（每 15 秒同步一次） ──
+  async function syncAnnotations() {
+    const remote = await apiLoad();
+    annotations = remote;
+    renderHighlights();
+  }
+  setInterval(syncAnnotations, 15000);
+
+  // 颜色池：给任意名字分配一个固定颜色
+  const COLOR_POOL = [
+    { bg: 'rgba(79,70,229,.18)',  border: '#4f46e5', text: '#4f46e5' },
+    { bg: 'rgba(124,58,237,.18)', border: '#7c3aed', text: '#7c3aed' },
+    { bg: 'rgba(3,105,161,.18)',  border: '#0369a1', text: '#0369a1' },
+    { bg: 'rgba(5,150,105,.18)',  border: '#059669', text: '#059669' },
+    { bg: 'rgba(217,70,239,.18)', border: '#d946ef', text: '#a21caf' },
+    { bg: 'rgba(245,158,11,.18)', border: '#f59e0b', text: '#92400e' },
+    { bg: 'rgba(239,68,68,.18)',  border: '#ef4444', text: '#991b1b' },
+    { bg: 'rgba(20,184,166,.18)', border: '#14b8a6', text: '#0f766e' },
+  ];
+  const nameColorCache = {};
+  let colorIndex = 0;
+
+  function getColorForName(name) {
+    if (nameColorCache[name] === undefined) {
+      nameColorCache[name] = colorIndex % COLOR_POOL.length;
+      colorIndex++;
+    }
+    return COLOR_POOL[nameColorCache[name]];
+  }
+
+  function getReviewer() {
+    const val = document.getElementById('reviewer-name-input').value.trim();
+    return val || '匿名';
+  }
+
+  function formatTime(ts) {
+    const d = new Date(ts);
+    return d.toLocaleDateString('zh-CN', { month:'numeric', day:'numeric' }) +
+           ' ' + d.toLocaleTimeString('zh-CN', { hour:'2-digit', minute:'2-digit' });
+  }
+
+  // ── 渲染高亮 ──
+  function renderHighlights() {
+    // 先清除所有旧高亮（把 mark 替换回 textNode）
+    document.querySelectorAll('.annotation-highlight').forEach(el => {
+      const parent = el.parentNode;
+      while (el.firstChild) parent.insertBefore(el.firstChild, el);
+      parent.removeChild(el);
+      parent.normalize();
+    });
+
+    // 重新渲染
+    annotations.forEach(ann => {
+      highlightAnnotation(ann);
+    });
+
+    updatePanel();
+  }
+
+  function highlightAnnotation(ann) {
+    const color = getColorForName(ann.reviewer);
+    const walker = document.createTreeWalker(
+      document.querySelector('main'),
+      NodeFilter.SHOW_TEXT,
+      null
+    );
+
+    let node;
+    while ((node = walker.nextNode())) {
+      const idx = node.textContent.indexOf(ann.quote);
+      if (idx === -1) continue;
+      // 确保不在已有 highlight 内
+      if (node.parentElement.classList.contains('annotation-highlight')) continue;
+
+      const range = document.createRange();
+      range.setStart(node, idx);
+      range.setEnd(node, idx + ann.quote.length);
+
+      const mark = document.createElement('mark');
+      mark.className = 'annotation-highlight';
+      mark.dataset.annId = ann.id;
+      mark.style.background = color.bg;
+      mark.style.borderBottom = '2px solid ' + color.border;
+      mark.style.textDecoration = 'none';
+
+      try {
+        range.surroundContents(mark);
+      } catch(e) {
+        // 跨节点时忽略
+      }
+
+      mark.addEventListener('click', () => {
+        openPanel();
+        setActiveAnnotation(ann.id);
+      });
+      break; // 每条只高亮第一次出现
+    }
+  }
+
+  // ── 面板 ──
+  function updatePanel() {
+    const count = annotations.length;
+    const replyCount = annotations.reduce((s, a) => s + (a.replies ? a.replies.length : 0), 0);
+    const total = count + replyCount;
+    panelCount.textContent = count + ' 条评论' + (replyCount ? '，' + replyCount + ' 条回复' : '');
+    toggleCount.textContent = total;
+
+    panelList.innerHTML = '';
+    if (count === 0) {
+      panelList.innerHTML = '<div style="text-align:center;color:#9ca3af;font-size:13px;padding:40px 0;">暂无评论<br><span style="font-size:11px;">选中文字后点击「添加评论」</span></div>';
+      return;
+    }
+
+    annotations.slice().reverse().forEach(ann => {
+      const color = getColorForName(ann.reviewer);
+      const card = document.createElement('div');
+      card.className = 'panel-comment-card' + (ann.id === activeId ? ' active' : '');
+      card.dataset.annId = ann.id;
+
+      // ── 回复列表 HTML ──
+      const replies = ann.replies || [];
+      const repliesHtml = replies.map((r, ri) => {
+        const rc = getColorForName(r.reviewer);
+        const initials = r.reviewer.slice(0, 1);
+        return `
+          <div class="reply-item" data-reply-idx="${ri}">
+            <div class="reply-avatar" style="background:${rc.border}">${initials}</div>
+            <div class="reply-body">
+              <div class="reply-meta">
+                <span class="reply-author" style="color:${rc.text}">${r.reviewer}</span>
+                <span class="reply-time">${formatTime(r.ts)}</span>
+              </div>
+              <div class="reply-text">${r.comment}</div>
+            </div>
+            <button class="reply-del" data-ann-id="${ann.id}" data-reply-idx="${ri}" title="删除回复">✕</button>
+          </div>`;
+      }).join('');
+
+      card.innerHTML = `
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px;">
+          <div style="display:flex;align-items:center;gap:7px;">
+            <div style="width:22px;height:22px;border-radius:50%;background:${color.border};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:white;flex-shrink:0;">${ann.reviewer.slice(0,1)}</div>
+            <span style="font-size:12px;font-weight:700;color:${color.text};">${ann.reviewer}</span>
+            <span style="font-size:11px;color:#9ca3af;">${formatTime(ann.ts)}</span>
+          </div>
+          <button class="del-btn" data-id="${ann.id}" style="border:none;background:none;cursor:pointer;color:#d1d5db;font-size:13px;padding:0;line-height:1;flex-shrink:0;" title="删除">✕</button>
+        </div>
+        <div style="font-size:11px;color:#9ca3af;background:#f3f4f6;border-radius:4px;padding:4px 8px;margin-bottom:8px;border-left:2px solid ${color.border};overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">${ann.quote}</div>
+        <div style="font-size:13px;color:#374151;line-height:1.6;margin-bottom:8px;">${ann.comment}</div>
+        ${replies.length ? '<div class="reply-list">' + repliesHtml + '</div>' : ''}
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;">
+          <button class="reply-toggle-btn" data-ann-id="${ann.id}">💬 回复${replies.length ? ' (' + replies.length + ')' : ''}</button>
+        </div>
+        <div class="reply-input-area" id="reply-area-${ann.id}">
+          <div class="reply-name-row">
+            <span class="reply-name-label">回复人：</span>
+            <input class="reply-name-input" type="text" placeholder="你的名字…" autocomplete="off" data-ann-id="${ann.id}">
+          </div>
+          <textarea class="reply-textarea" placeholder="写下回复…" data-ann-id="${ann.id}"></textarea>
+          <div class="reply-actions">
+            <button class="reply-cancel-btn" data-ann-id="${ann.id}">取消</button>
+            <button class="reply-submit-btn" data-ann-id="${ann.id}">提交回复</button>
+          </div>
+        </div>
+      `;
+
+      // 点击卡片主体 → 激活 + 滚动
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.del-btn') || e.target.closest('.reply-toggle-btn') ||
+            e.target.closest('.reply-input-area') || e.target.closest('.reply-del')) return;
+        setActiveAnnotation(ann.id);
+        const el = document.querySelector('[data-ann-id="' + ann.id + '"]');
+        if (el && el.tagName === 'MARK') el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      // 删除主评论
+      card.querySelector('.del-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        deleteAnnotation(ann.id);
+      });
+
+      // 删除回复
+      card.querySelectorAll('.reply-del').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const annId = btn.dataset.annId;
+          const idx   = parseInt(btn.dataset.replyIdx);
+          const target = annotations.find(a => a.id === annId);
+          if (target) {
+            target.replies.splice(idx, 1);
+            updatePanel();
+            await apiUpdateReplies(annId, target.replies);
+          }
+        });
+      });
+
+      // 展开/收起回复框
+      card.querySelector('.reply-toggle-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const area = document.getElementById('reply-area-' + ann.id);
+        const isOpen = area.classList.toggle('open');
+        if (isOpen) {
+          const nameInput = area.querySelector('.reply-name-input');
+          if (!nameInput.value) nameInput.value = currentUser || '';
+          setTimeout(() => nameInput.select(), 30);
+        }
+      });
+
+      // 取消回复
+      card.querySelector('.reply-cancel-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const area = document.getElementById('reply-area-' + ann.id);
+        area.classList.remove('open');
+      });
+
+      // 提交回复
+      card.querySelector('.reply-submit-btn').addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const area     = document.getElementById('reply-area-' + ann.id);
+        const nameInp  = area.querySelector('.reply-name-input');
+        const textInp  = area.querySelector('.reply-textarea');
+        const reviewer = nameInp.value.trim() || currentUser || '匿名';
+        const comment  = textInp.value.trim();
+        if (!comment) { textInp.style.borderColor = '#ef4444'; return; }
+        textInp.style.borderColor = '#e5e7eb';
+        const target = annotations.find(a => a.id === ann.id);
+        if (!target.replies) target.replies = [];
+        target.replies.push({ reviewer, comment, ts: Date.now() });
+        area.classList.remove('open');
+        textInp.value = '';
+        updatePanel();
+        await apiUpdateReplies(ann.id, target.replies);
+        // 回复后滚动到该卡片
+        setTimeout(() => {
+          const newCard = panelList.querySelector('[data-ann-id="' + ann.id + '"]');
+          if (newCard) newCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 50);
+      });
+
+      // 回复框内 Cmd+Enter 提交
+      card.querySelector('.reply-textarea').addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+          e.stopPropagation();
+          card.querySelector('.reply-submit-btn').click();
+        }
+      });
+
+      panelList.appendChild(card);
+    });
+  }
+
+  function setActiveAnnotation(id) {
+    activeId = id;
+    document.querySelectorAll('.panel-comment-card').forEach(c => {
+      c.classList.toggle('active', c.dataset.annId === id);
+    });
+    document.querySelectorAll('.annotation-highlight').forEach(m => {
+      const color = getColorForName(getAnnotationById(m.dataset.annId)?.reviewer || '匿名');
+      m.style.outline = m.dataset.annId === id ? '2px solid ' + color.border : 'none';
+    });
+  }
+
+  function getAnnotationById(id) {
+    return annotations.find(a => a.id === id);
+  }
+
+  async function deleteAnnotation(id) {
+    annotations = annotations.filter(a => a.id !== id);
+    if (activeId === id) activeId = null;
+    renderHighlights();
+    await apiDelete(id);
+  }
+
+  function openPanel() {
+    panel.style.transform = 'translateX(0)';
+    toggleLabel.textContent = '收起评论';
+    document.querySelector('main').style.marginRight = '320px';
+  }
+
+  function closePanel() {
+    panel.style.transform = 'translateX(100%)';
+    toggleLabel.textContent = '查看评论';
+    document.querySelector('main').style.marginRight = '';
+  }
+
+  // ── 选中文字 → 气泡 ──
+  document.addEventListener('mouseup', (e) => {
+    if (modal.style.display === 'flex') return;
+    if (panel.contains(e.target) || bubble.contains(e.target) || toggleBtn.contains(e.target)) return;
+
+    setTimeout(() => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || sel.toString().trim().length < 2) {
+        bubble.style.display = 'none';
+        return;
+      }
+      const text = sel.toString().trim();
+      const range = sel.getRangeAt(0);
+      const rect  = range.getBoundingClientRect();
+
+      pendingRange = range.cloneRange();
+      pendingText  = text;
+
+      bubble.style.display = 'block';
+      bubble.style.left = (rect.left + rect.width / 2 - 60) + 'px';
+      bubble.style.top  = (rect.top + window.scrollY - 44) + 'px';
+    }, 10);
+  });
+
+  document.addEventListener('mousedown', (e) => {
+    if (!bubble.contains(e.target) && !modal.contains(e.target)) {
+      bubble.style.display = 'none';
+    }
+  });
+
+  // ── 快捷按钮点击 → 填入名字 ──
+  document.getElementById('reviewer-options').addEventListener('click', (e) => {
+    const btn = e.target.closest('.reviewer-quick-btn');
+    if (!btn) return;
+    const nameInput = document.getElementById('reviewer-name-input');
+    nameInput.value = btn.dataset.name;
+    document.querySelectorAll('.reviewer-quick-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  });
+
+  // 手动输入时取消快捷按钮选中态
+  document.getElementById('reviewer-name-input').addEventListener('input', () => {
+    document.querySelectorAll('.reviewer-quick-btn').forEach(b => b.classList.remove('selected'));
+  });
+
+  // ── 气泡点击 → 打开 Modal ──
+  bubbleBtn.addEventListener('click', () => {
+    ensureUsername(() => {
+      bubble.style.display = 'none';
+      modalQuote.textContent = pendingText.length > 80 ? pendingText.slice(0, 80) + '…' : pendingText;
+      textarea.value = '';
+      const nameInput = document.getElementById('reviewer-name-input');
+      nameInput.value = currentUser;
+      document.querySelectorAll('.reviewer-quick-btn').forEach(b => {
+        b.classList.toggle('selected', b.dataset.name === currentUser);
+      });
+      modal.style.display = 'flex';
+      setTimeout(() => textarea.focus(), 50);
+    });
+  });
+
+  // ── Modal 取消 ──
+  modalCancel.addEventListener('click', () => {
+    modal.style.display = 'none';
+    pendingRange = null;
+  });
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.style.display = 'none';
+      pendingRange = null;
+    }
+  });
+
+  // ── Modal 提交 ──
+  modalSubmit.addEventListener('click', async () => {
+    const comment = textarea.value.trim();
+    if (!comment) { textarea.style.borderColor = '#ef4444'; return; }
+    textarea.style.borderColor = '#e5e7eb';
+
+    const reviewer = getReviewer();
+    const ann = {
+      id:       'ann_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+      quote:    pendingText,
+      comment:  comment,
+      reviewer: reviewer,
+      ts:       Date.now(),
+      replies:  [],
+    };
+
+    annotations.push(ann);
+    modal.style.display = 'none';
+    pendingRange = null;
+    window.getSelection()?.removeAllRanges();
+
+    renderHighlights();
+    openPanel();
+    setActiveAnnotation(ann.id);
+    await apiAdd(ann);
+  });
+
+  // ── 面板开关 ──
+  toggleBtn.addEventListener('click', () => {
+    if (panel.style.transform === 'translateX(0px)' || panel.style.transform === 'translateX(0)') {
+      closePanel();
+    } else {
+      openPanel();
+    }
+  });
+
+  panelClose.addEventListener('click', closePanel);
+
+  // ── 键盘快捷键 ──
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (modal.style.display === 'flex') { modal.style.display = 'none'; pendingRange = null; }
+      else closePanel();
+    }
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && modal.style.display === 'flex') {
+      modalSubmit.click();
+    }
+  });
+
+  // ── 初始化：从 API 加载评论 ──
+  (async () => {
+    annotations = await apiLoad();
+    renderHighlights();
+  })();
+
+})();
+</script>
+
+</body>
+</html>
